@@ -66,18 +66,18 @@ internal class Program
            Keep all validation rules, constructor overloading, the EstimatedCost property,
            UpdateDeliveryFee() and PrintShipment().
         */
-        Console.WriteLine("--- Question 3: Shipment Class ---");
-        Shipment q3Default = new Shipment("SH-100");                                   // default values
-        Shipment q3Full = new Shipment("SH-101", "Laptop", 3, 100, sampleAddress);     // all values
+        //Console.WriteLine("--- Question 3: Shipment Class ---");
+        //Shipment q3Default = new Shipment("SH-100");                                   // default values
+        //Shipment q3Full = new Shipment("SH-101", "Laptop", 3, 100, sampleAddress);     // all values
 
-        q3Full.Weight = -5;               // invalid -> ignored
-        q3Full.Description = "   ";       // invalid -> ignored
-        q3Full.UpdateDeliveryFee(-10);    // invalid -> ignored
-        q3Full.UpdateDeliveryFee(120);    // valid
+        //q3Full.Weight = -5;               // invalid -> ignored
+        //q3Full.Description = "   ";       // invalid -> ignored
+        //q3Full.UpdateDeliveryFee(-10);    // invalid -> ignored
+        //q3Full.UpdateDeliveryFee(120);    // valid
 
-        q3Default.PrintShipment();
-        Console.WriteLine();
-        q3Full.PrintShipment();
+        //q3Default.PrintShipment();
+        //Console.WriteLine();
+        //q3Full.PrintShipment();
         #endregion
         #region Question(4)
         /* Part 02 - Practical - 2. StandardShipment
@@ -90,17 +90,34 @@ internal class Program
         //q4Standard.PrintShipment();
         #endregion
         #region Question(5)
-        /* Part 02 - Practical - 2. ExpressShipment
-           Create a class named ExpressShipment that inherits from Shipment.
-           Add the property ExtraFee (decimal): must be greater than or equal to 0.
-           Override the EstimatedCost property to include the extra fee.
-           Formula: DeliveryFee + (Weight x 5) + ExtraFee
-           Create a constructor that initializes all inherited members and ExtraFee.
+        ///* Part 02 - Practical - 2. ExpressShipment
+        //   Create a class named ExpressShipment that inherits from Shipment.
+        //   Add the property ExtraFee (decimal): must be greater than or equal to 0.
+        //   Override the EstimatedCost property to include the extra fee.
+        //   Formula: DeliveryFee + (Weight x 5) + ExtraFee
+        //   Create a constructor that initializes all inherited members and ExtraFee.
+        //*/
+        //Console.WriteLine("\n--- Question 5: ExpressShipment ---");
+        //ExpressShipment q5Express = new ExpressShipment("EXP-1", "Mobile Phone", 2, 60, sampleAddress, 30);
+        //q5Express.ExtraFee = -5;          // invalid -> ignored (stays 30)
+        //q5Express.PrintShipment();        // 60 + (2 x 5) + 30 = 100
+        #endregion
+        #region Question(6)
+        /* Part 02 - Practical - 2. InternationalShipment
+           Create a class named InternationalShipment that inherits from Shipment.
+           Add the properties DestinationCountry (string) and CustomsFee (decimal):
+             - DestinationCountry cannot be null, empty, or whitespace.
+             - CustomsFee must be greater than or equal to 0.
+           Override the EstimatedCost property to include the customs fee.
+           Formula: DeliveryFee + (Weight x 5) + CustomsFee
+           Create a constructor that initializes all inherited members and the new properties
+           using constructor chaining.
         */
-        Console.WriteLine("\n--- Question 5: ExpressShipment ---");
-        ExpressShipment q5Express = new ExpressShipment("EXP-1", "Mobile Phone", 2, 60, sampleAddress, 30);
-        q5Express.ExtraFee = -5;          // invalid -> ignored (stays 30)
-        q5Express.PrintShipment();        // 60 + (2 x 5) + 30 = 100
+        Console.WriteLine("\n--- Question 6: InternationalShipment ---");
+        InternationalShipment q6Intl = new InternationalShipment("INT-1", "Television", 8, 120, sampleAddress, "Germany", 100);
+        q6Intl.DestinationCountry = "   ";   // invalid -> ignored (stays Germany)
+        q6Intl.CustomsFee = -1;             // invalid -> ignored (stays 100)
+        q6Intl.PrintShipment();             // 120 + (8 x 5) + 100 = 260
         #endregion
 
     }
