@@ -42,23 +42,43 @@ internal class Program
            d) Why is inheritance better than duplicating the same code in multiple classes?
         */
 
-        a) Shipment is the parent class (base class).
-        
-         b) ExpressShipment is the child class (derived class).
-        
-         c) ExpressShipment inherits the accessible members of Shipment, which here is the
-            TrackingCode property(public). So an ExpressShipment object has both
-            TrackingCode(inherited) and ExtraFee(its own). Constructors are NOT inherited,
-            and private members are not accessible in the child class.
-        
-         d) Because inheritance:
-            1- Avoids duplicating code(write the common members once in the parent).
-            2- Makes maintenance easier(a fix/change in the parent applies to all children).
-            3- Keeps the classes consistent and reduces bugs.
-            4- Enables polymorphism(treat any child as its parent: Shipment s = new ExpressShipment(...)).
-            5- Makes the code easier to extend(add a new type without rewriting the old ones).
-        #endregion
+        //a) Shipment is the parent class (base class).
 
+        // b) ExpressShipment is the child class (derived class).
+
+        // c) ExpressShipment inherits the accessible members of Shipment, which here is the
+        //    TrackingCode property(public). So an ExpressShipment object has both
+        //    TrackingCode(inherited) and ExtraFee(its own). Constructors are NOT inherited,
+        //    and private members are not accessible in the child class.
+
+        // d) Because inheritance:
+        //    1- Avoids duplicating code(write the common members once in the parent).
+        //    2- Makes maintenance easier(a fix/change in the parent applies to all children).
+        //    3- Keeps the classes consistent and reduces bugs.
+        //    4- Enables polymorphism(treat any child as its parent: Shipment s = new ExpressShipment(...)).
+        //    5- Makes the code easier to extend(add a new type without rewriting the old ones).
+        #endregion
+        DeliveryAddress sampleAddress = new DeliveryAddress("Cairo", "Tahrir Street", 15);
+        #region Question(3)
+        /* Part 02 - Practical - 1. Shipment Class
+           Reuse your Shipment class from Assignment 01 (as a class) with the properties
+           TrackingCode, Description, Weight (decimal), DeliveryFee (decimal), Destination.
+           Keep all validation rules, constructor overloading, the EstimatedCost property,
+           UpdateDeliveryFee() and PrintShipment().
+        */
+        Console.WriteLine("--- Question 3: Shipment Class ---");
+        Shipment q3Default = new Shipment("SH-100");                                   // default values
+        Shipment q3Full = new Shipment("SH-101", "Laptop", 3, 100, sampleAddress);     // all values
+
+        q3Full.Weight = -5;               // invalid -> ignored
+        q3Full.Description = "   ";       // invalid -> ignored
+        q3Full.UpdateDeliveryFee(-10);    // invalid -> ignored
+        q3Full.UpdateDeliveryFee(120);    // valid
+
+        q3Default.PrintShipment();
+        Console.WriteLine();
+        q3Full.PrintShipment();
+        #endregion
 
     }
 }
