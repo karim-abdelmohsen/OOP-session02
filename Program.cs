@@ -85,9 +85,22 @@ internal class Program
            It does not contain any additional properties.
            Create a constructor that initializes all inherited members using constructor chaining.
         */
-        Console.WriteLine("\n--- Question 4: StandardShipment ---");
-        StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, sampleAddress);
-        q4Standard.PrintShipment();
+        //Console.WriteLine("\n--- Question 4: StandardShipment ---");
+        //StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, sampleAddress);
+        //q4Standard.PrintShipment();
+        #endregion
+        #region Question(5)
+        /* Part 02 - Practical - 2. ExpressShipment
+           Create a class named ExpressShipment that inherits from Shipment.
+           Add the property ExtraFee (decimal): must be greater than or equal to 0.
+           Override the EstimatedCost property to include the extra fee.
+           Formula: DeliveryFee + (Weight x 5) + ExtraFee
+           Create a constructor that initializes all inherited members and ExtraFee.
+        */
+        Console.WriteLine("\n--- Question 5: ExpressShipment ---");
+        ExpressShipment q5Express = new ExpressShipment("EXP-1", "Mobile Phone", 2, 60, sampleAddress, 30);
+        q5Express.ExtraFee = -5;          // invalid -> ignored (stays 30)
+        q5Express.PrintShipment();        // 60 + (2 x 5) + 30 = 100
         #endregion
 
     }
