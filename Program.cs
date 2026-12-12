@@ -103,21 +103,44 @@ internal class Program
         //q5Express.PrintShipment();        // 60 + (2 x 5) + 30 = 100
         #endregion
         #region Question(6)
-        /* Part 02 - Practical - 2. InternationalShipment
-           Create a class named InternationalShipment that inherits from Shipment.
-           Add the properties DestinationCountry (string) and CustomsFee (decimal):
-             - DestinationCountry cannot be null, empty, or whitespace.
-             - CustomsFee must be greater than or equal to 0.
-           Override the EstimatedCost property to include the customs fee.
-           Formula: DeliveryFee + (Weight x 5) + CustomsFee
-           Create a constructor that initializes all inherited members and the new properties
-           using constructor chaining.
-        */
-        Console.WriteLine("\n--- Question 6: InternationalShipment ---");
+        ///* Part 02 - Practical - 2. InternationalShipment
+        //   Create a class named InternationalShipment that inherits from Shipment.
+        //   Add the properties DestinationCountry (string) and CustomsFee (decimal):
+        //     - DestinationCountry cannot be null, empty, or whitespace.
+        //     - CustomsFee must be greater than or equal to 0.
+        //   Override the EstimatedCost property to include the customs fee.
+        //   Formula: DeliveryFee + (Weight x 5) + CustomsFee
+        //   Create a constructor that initializes all inherited members and the new properties
+        //   using constructor chaining.
+        //*/
+        //Console.WriteLine("\n--- Question 6: InternationalShipment ---");
+        //InternationalShipment q6Intl = new InternationalShipment("INT-1", "Television", 8, 120, sampleAddress, "Germany", 100);
+        //q6Intl.DestinationCountry = "   ";   // invalid -> ignored (stays Germany)
+        //q6Intl.CustomsFee = -1;             // invalid -> ignored (stays 100)
+        //q6Intl.PrintShipment();             // 120 + (8 x 5) + 100 = 260
+        #endregion
+        StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, sampleAddress);
+        ExpressShipment q5Express = new ExpressShipment("EXP-1", "Mobile Phone", 2, 60, sampleAddress, 30);
         InternationalShipment q6Intl = new InternationalShipment("INT-1", "Television", 8, 120, sampleAddress, "Germany", 100);
-        q6Intl.DestinationCountry = "   ";   // invalid -> ignored (stays Germany)
-        q6Intl.CustomsFee = -1;             // invalid -> ignored (stays 100)
-        q6Intl.PrintShipment();             // 120 + (8 x 5) + 100 = 260
+        #region Question(7)
+        /* Part 02 - Practical - 3. DeliveryCenter Class
+           Extend your DeliveryCenter class with CenterName (string) and a private Shipment[]
+           (up to 20 shipments). Keep the indexers and AddShipment() from Assignment 01.
+           Add: RemoveShipment (search by tracking code, remove it and return true,
+           otherwise return false) and void PrintAllShipments() (prints all stored shipments).
+        */
+        Console.WriteLine("\n--- Question 7: DeliveryCenter ---");
+        DeliveryCenter q7Center = new DeliveryCenter("Demo Center");
+        Console.WriteLine("Add STD-1: " + q7Center.AddShipment(q4Standard));
+        Console.WriteLine("Add EXP-1: " + q7Center.AddShipment(q5Express));
+        Console.WriteLine("Add INT-1: " + q7Center.AddShipment(q6Intl));
+        Console.WriteLine("Index 0 => " + q7Center[0]?.TrackingCode);
+        Console.WriteLine("Index 99 (invalid) => " + (q7Center[99]?.TrackingCode ?? "null"));
+        Console.WriteLine("Search 'EXP-1' => " + q7Center["EXP-1"]?.Description);
+        Console.WriteLine("Remove 'EXP-1': " + q7Center.RemoveShipment("EXP-1"));
+        Console.WriteLine("Remove 'XXX': " + q7Center.RemoveShipment("XXX"));
+        Console.WriteLine();
+        q7Center.PrintAllShipments();
         #endregion
 
     }
