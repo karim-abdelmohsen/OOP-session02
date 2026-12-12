@@ -4,6 +4,7 @@ internal class Program
 {
     static void Main(string[] args)
     {
+
         #region Question(1)
         /* Part 01 - Question 1
            Answer the following questions:
@@ -11,24 +12,53 @@ internal class Program
            b) Why are classes more suitable than structs for large applications?
         */
 
-        a) Class vs Struct:
-            - class  = REFERENCE type(stored on the heap, the variable holds a reference).
-              struct = VALUE type(the variable holds the data itself).
-            - Copying a class copies the reference(both variables share the same object);
-                copying a struct copies the data(independent copies).
-            - A class supports inheritance(base/derived classes, virtual/override);
-              a struct cannot inherit from another struct/class (it can only implement interfaces).
-            - A class can be null; a struct can't (unless Nullable<T>) and always has a default value.
-            - A class is garbage collected; structs are best for small, short-lived values.
+        //a) Class vs Struct:
+        //    - class  = REFERENCE type(stored on the heap, the variable holds a reference).
+        //      struct = VALUE type(the variable holds the data itself).
+        //    - Copying a class copies the reference(both variables share the same object);
+        //        copying a struct copies the data(independent copies).
+        //    - A class supports inheritance(base/derived classes, virtual/override);
+        //      a struct cannot inherit from another struct/class (it can only implement interfaces).
+        //    - A class can be null; a struct can't (unless Nullable<T>) and always has a default value.
+        //    - A class is garbage collected; structs are best for small, short-lived values.
 
-         b) Classes are more suitable for large applications because:
-            1- They support inheritance and polymorphism, so code can be reused and extended
-               (e.g.Shipment -> StandardShipment / ExpressShipment / InternationalShipment).
-            2- Big objects are passed by reference, so they are not copied again and again(better performance).
-            3- Objects keep their identity and shared state(e.g.one DeliveryCenter used everywhere).
-            4- They are easier to maintain and model real-world entities with complex behavior.
-            5- Structs should stay small and immutable; large structs are expensive to copy.
+        // b) Classes are more suitable for large applications because:
+        //    1- They support inheritance and polymorphism, so code can be reused and extended
+        //       (e.g.Shipment -> StandardShipment / ExpressShipment / InternationalShipment).
+        //    2- Big objects are passed by reference, so they are not copied again and again(better performance).
+        //    3- Objects keep their identity and shared state(e.g.one DeliveryCenter used everywhere).
+        //    4- They are easier to maintain and model real-world entities with complex behavior.
+        //    5- Structs should stay small and immutable; large structs are expensive to copy.
         #endregion
+        #region Question(2)
+        /* Part 02 - Question 2
+           Consider the following code:
+           public class Shipment { public string TrackingCode { get; set; } }
+           public class ExpressShipment : Shipment { public decimal ExtraFee { get; set; } }
+
+           a) Which class is the parent class?
+           b) Which class is the child class?
+           c) What members are inherited by ExpressShipment?
+           d) Why is inheritance better than duplicating the same code in multiple classes?
+        */
+
+        a) Shipment is the parent class (base class).
+        
+         b) ExpressShipment is the child class (derived class).
+        
+         c) ExpressShipment inherits the accessible members of Shipment, which here is the
+            TrackingCode property(public). So an ExpressShipment object has both
+            TrackingCode(inherited) and ExtraFee(its own). Constructors are NOT inherited,
+            and private members are not accessible in the child class.
+        
+         d) Because inheritance:
+            1- Avoids duplicating code(write the common members once in the parent).
+            2- Makes maintenance easier(a fix/change in the parent applies to all children).
+            3- Keeps the classes consistent and reduces bugs.
+            4- Enables polymorphism(treat any child as its parent: Shipment s = new ExpressShipment(...)).
+            5- Makes the code easier to extend(add a new type without rewriting the old ones).
+        #endregion
+
 
     }
 }
