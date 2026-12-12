@@ -123,25 +123,45 @@ internal class Program
         ExpressShipment q5Express = new ExpressShipment("EXP-1", "Mobile Phone", 2, 60, sampleAddress, 30);
         InternationalShipment q6Intl = new InternationalShipment("INT-1", "Television", 8, 120, sampleAddress, "Germany", 100);
         #region Question(7)
-        /* Part 02 - Practical - 3. DeliveryCenter Class
-           Extend your DeliveryCenter class with CenterName (string) and a private Shipment[]
-           (up to 20 shipments). Keep the indexers and AddShipment() from Assignment 01.
-           Add: RemoveShipment (search by tracking code, remove it and return true,
-           otherwise return false) and void PrintAllShipments() (prints all stored shipments).
+        ///* Part 02 - Practical - 3. DeliveryCenter Class
+        //   Extend your DeliveryCenter class with CenterName (string) and a private Shipment[]
+        //   (up to 20 shipments). Keep the indexers and AddShipment() from Assignment 01.
+        //   Add: RemoveShipment (search by tracking code, remove it and return true,
+        //   otherwise return false) and void PrintAllShipments() (prints all stored shipments).
+        //*/
+        //Console.WriteLine("\n--- Question 7: DeliveryCenter ---");
+        //DeliveryCenter q7Center = new DeliveryCenter("Demo Center");
+        //Console.WriteLine("Add STD-1: " + q7Center.AddShipment(q4Standard));
+        //Console.WriteLine("Add EXP-1: " + q7Center.AddShipment(q5Express));
+        //Console.WriteLine("Add INT-1: " + q7Center.AddShipment(q6Intl));
+        //Console.WriteLine("Index 0 => " + q7Center[0]?.TrackingCode);
+        //Console.WriteLine("Index 99 (invalid) => " + (q7Center[99]?.TrackingCode ?? "null"));
+        //Console.WriteLine("Search 'EXP-1' => " + q7Center["EXP-1"]?.Description);
+        //Console.WriteLine("Remove 'EXP-1': " + q7Center.RemoveShipment("EXP-1"));
+        //Console.WriteLine("Remove 'XXX': " + q7Center.RemoveShipment("XXX"));
+        //Console.WriteLine();
+        //q7Center.PrintAllShipments();
+        #endregion
+        #region Question(8)
+        /* Part 02 - Practical - 4. Demonstrate Class Relationships
+           Your project must demonstrate the following relationship (Inheritance):
+           Shipment
+           |-- StandardShipment
+           |-- ExpressShipment
+           |-- InternationalShipment
         */
-        Console.WriteLine("\n--- Question 7: DeliveryCenter ---");
-        DeliveryCenter q7Center = new DeliveryCenter("Demo Center");
-        Console.WriteLine("Add STD-1: " + q7Center.AddShipment(q4Standard));
-        Console.WriteLine("Add EXP-1: " + q7Center.AddShipment(q5Express));
-        Console.WriteLine("Add INT-1: " + q7Center.AddShipment(q6Intl));
-        Console.WriteLine("Index 0 => " + q7Center[0]?.TrackingCode);
-        Console.WriteLine("Index 99 (invalid) => " + (q7Center[99]?.TrackingCode ?? "null"));
-        Console.WriteLine("Search 'EXP-1' => " + q7Center["EXP-1"]?.Description);
-        Console.WriteLine("Remove 'EXP-1': " + q7Center.RemoveShipment("EXP-1"));
-        Console.WriteLine("Remove 'XXX': " + q7Center.RemoveShipment("XXX"));
-        Console.WriteLine();
-        q7Center.PrintAllShipments();
+        Console.WriteLine("\n--- Question 8: Inheritance ---");
+        // A Shipment variable can hold any of its child types (polymorphism)
+        Shipment[] allTypes = { q4Standard, q5Express, q6Intl };
+        foreach (Shipment item in allTypes)
+        {
+            Console.WriteLine($"{item.GetType().Name} is a Shipment: {item is Shipment} | Estimated Cost: {item.EstimatedCost} EGP");
+        }
         #endregion
 
+       
     }
-}
+
+    }
+   
+}              
