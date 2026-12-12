@@ -79,6 +79,16 @@ internal class Program
         Console.WriteLine();
         q3Full.PrintShipment();
         #endregion
+        #region Question(4)
+        /* Part 02 - Practical - 2. StandardShipment
+           Create a class named StandardShipment that inherits from Shipment.
+           It does not contain any additional properties.
+           Create a constructor that initializes all inherited members using constructor chaining.
+        */
+        Console.WriteLine("\n--- Question 4: StandardShipment ---");
+        StandardShipment q4Standard = new StandardShipment("STD-1", "Book", 1, 30, sampleAddress);
+        q4Standard.PrintShipment();
+        #endregion
 
     }
 }
